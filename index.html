@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="theme-color" content="#f3f7f8" />
+  <title>Ciudades Sostenibles · Economía Circular</title>
+  <style>
+    :root {
+      color-scheme: only light;
+      forced-color-adjust: none;
+      -webkit-color-scheme: only light;
+      --bg-page: #f3f7f8;
+      --bg-tool-zone: #dce8eb;
+      --bg-soft: #e4eef0;
+      --surface: #ffffff;
+      --primary-dark: #22353c;
+      --primary: #3b5d66;
+      --primary-light: #6d9ca4;
+      --accent-pale: #cfe0e4;
+
+      --green-dark: #366948;
+      --green-mid: #7ca98a;
+      --green-soft: #dfece3;
+
+      --text-main: #1d2d33;
+      --text-muted: #4b636b;
+      --border: #c5d7dc;
+      --shadow: 0 10px 26px rgba(34, 53, 60, 0.07);
+      --shadow-hover: 0 16px 36px rgba(34, 53, 60, 0.14);
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      forced-color-adjust: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page) !important;
+      color-scheme: only light !important;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page) !important;
+      background-image: radial-gradient(circle at 50% 0%, #e6f0f2 0%, #f3f7f8 58%) !important;
+      color: var(--text-main) !important;
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 42px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* =========================================
+       1. TÍTULO Y AUTORES (HERO)
+       ========================================= */
+    .hero-content {
+      text-align: center;
+      width: 100%;
+      padding: 12px 6px 8px;
+    }
+
+    .badge-module {
+      display: inline-block;
+      background-color: var(--surface) !important;
+      border: 1.5px solid var(--green-mid);
+      color: var(--green-dark) !important;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: clamp(0.72rem, 2.5vw, 0.85rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(54, 105, 72, 0.08);
+      cursor: default;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .badge-module:hover {
+        transform: scale(1.06);
+        background-color: var(--green-dark) !important;
+        border-color: var(--green-dark);
+        color: #ffffff !important;
+      }
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 6vw, 3.85rem);
+      color: var(--primary-dark) !important;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 22px;
+      overflow-wrap: break-word;
+    }
+
+    h1 span {
+      color: var(--green-dark) !important;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .authors-pill {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(0.84rem, 2.5vw, 0.95rem);
+      color: var(--text-muted) !important;
+    }
+
+    .authors-label {
+      font-weight: 600;
+    }
+
+    .author-name {
+      background-color: var(--green-soft) !important;
+      border: 1px solid #c5dccb;
+      color: var(--green-dark) !important;
+      padding: 5px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: default;
+      display: inline-block;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .author-name:hover {
+        transform: scale(1.1);
+        background-color: var(--primary) !important;
+        border-color: var(--primary);
+        color: #ffffff !important;
+        box-shadow: 0 6px 16px rgba(59, 93, 102, 0.2);
+      }
+    }
+
+    /* =========================================
+       2. FLECHA SEPARADORA
+       ========================================= */
+    .arrow-divider {
+      padding: 26px 8px 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scroll-arrow {
+      color: var(--green-dark) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bounceCue 2s ease-in-out infinite;
+      transition: color 0.25s ease;
+      text-decoration: none;
+    }
+
+    @media (hover: hover) {
+      .scroll-arrow:hover {
+        color: var(--primary) !important;
+      }
+    }
+
+    .scroll-arrow.paused {
+      animation: none;
+      transform: translateY(0);
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(-5px); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* =========================================
+       3. BUSCADOR CIUDADANO DE RESIDUOS
+       ========================================= */
+    .finder-wrapper {
+      width: 100%;
+      max-width: 960px;
+      background-color: var(--bg-tool-zone) !important;
+      border: 2px solid var(--primary);
+      border-radius: 26px;
+      padding: 30px 24px 26px;
+      box-shadow: 0 12px 30px rgba(34, 53, 60, 0.1);
+      margin-bottom: 46px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 20px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-dark) !important;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 800;
+      color: var(--primary-dark) !important;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+    }
+
+    .section-header p {
+      color: var(--text-muted) !important;
+      font-size: clamp(0.86rem, 2.5vw, 0.95rem);
+    }
+
+    .finder-box {
+      background-color: var(--surface) !important;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(34, 53, 60, 0.06);
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-page) !important;
+      color: var(--text-main) !important;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background-color: #ffffff !important;
+      box-shadow: 0 0 0 4px rgba(59, 93, 102, 0.15);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background-color: var(--bg-soft) !important;
+      color: var(--primary-dark) !important;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      font-weight: bold;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    @media (hover: hover) {
+      .clear-btn:hover {
+        background-color: var(--primary) !important;
+        color: #ffffff !important;
+      }
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background-color: var(--bg-page) !important;
+      color: var(--text-muted) !important;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .pill:hover {
+        transform: scale(1.05);
+        background-color: var(--primary) !important;
+        color: #ffffff !important;
+        border-color: var(--primary);
+      }
+    }
+
+    .pill.active {
+      background-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+      border-color: var(--primary-dark);
+    }
+
+    .results-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted) !important;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+      max-height: 520px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 6px 4px 2px;
+    }
+
+    .results-grid::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .results-grid::-webkit-scrollbar-thumb {
+      background: var(--primary-light);
+      border-radius: 6px;
+    }
+
+    .item-card {
+      background-color: var(--bg-page) !important;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: default;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .item-card:hover {
+        transform: scale(1.025);
+        background-color: var(--primary) !important;
+        border-color: var(--primary);
+        box-shadow: 0 10px 24px rgba(34, 53, 60, 0.16);
+      }
+      .item-card:hover h4,
+      .item-card:hover p {
+        color: #ffffff !important;
+      }
+      .item-card:hover .item-tip {
+        background-color: rgba(255, 255, 255, 0.16) !important;
+        color: #ffffff !important;
+      }
+    }
+
+    .bin-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 9px;
+    }
+
+    .bin-yellow { background-color: #fef3c7 !important; color: #92400e !important; }
+    .bin-blue { background-color: #dbeafe !important; color: #1e40af !important; }
+    .bin-green { background-color: #dcfce7 !important; color: #166534 !important; }
+    .bin-brown { background-color: #ede0d4 !important; color: #5c4033 !important; }
+    .bin-grey { background-color: #e5e7eb !important; color: #374151 !important; }
+    .bin-point { background-color: #cffafe !important; color: #155e75 !important; }
+
+    .item-card h4 {
+      color: var(--primary-dark) !important;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      line-height: 1.3;
+      transition: color 0.25s ease;
+    }
+
+    .item-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted) !important;
+      margin-bottom: 12px;
+      transition: color 0.25s ease;
+    }
+
+    .item-tip {
+      background-color: var(--green-soft) !important;
+      color: var(--green-dark) !important;
+      font-size: 0.81rem;
+      padding: 9px 11px;
+      border-radius: 8px;
+      line-height: 1.4;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 30px 16px;
+      background-color: var(--bg-page) !important;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--text-muted) !important;
+      font-size: 0.92rem;
+    }
+
+    /* =========================================
+       4. INFOGRAFÍA ECONOMÍA CIRCULAR
+       ========================================= */
+    .infographic-wrapper {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .info-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 2px;
+    }
+
+    .info-header h2 {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 800;
+      color: var(--primary-dark) !important;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .info-header h2 span {
+      color: var(--green-dark) !important;
+    }
+
+    .panel {
+      background-color: var(--surface) !important;
+      border: 1px solid #d5e3e6;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-banner {
+      background-color: var(--bg-soft) !important;
+      color: var(--primary-dark) !important;
+      text-align: center;
+      font-weight: 700;
+      font-size: clamp(0.74rem, 2.2vw, 0.82rem);
+      letter-spacing: 0.05em;
+      padding: 10px 14px;
+      border-bottom: 1px solid #d5e3e6;
+      text-transform: uppercase;
+    }
+
+    .linear-scene {
+      position: relative;
+      height: 175px;
+      background: linear-gradient(180deg, #e7f0f2 0%, #f9fcfc 100%) !important;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      fill: #ffffff;
+      opacity: 0.92;
+    }
+    .c1 { top: 22px; left: 20%; width: 68px; }
+    .c2 { top: 34px; right: 22%; width: 54px; }
+    .c3 { top: 16px; left: 58%; width: 42px; opacity: 0.7; }
+
+    .road {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 26px;
+      background-color: var(--primary-dark) !important;
+    }
+
+    .road-dashes {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--accent-pale) 0 18px, transparent 18px 36px);
+      opacity: 0.45;
+    }
+
+    .landmark {
+      position: absolute;
+      bottom: 26px;
+      z-index: 2;
+      transform-origin: bottom center;
+    }
+
+    .lm-nature { left: 4%; }
+    .lm-factory { left: 50%; transform: translateX(-50%); }
+    .lm-waste { right: 4%; }
+
+    .trucks-track {
+      position: absolute;
+      bottom: 26px;
+      left: 0;
+      right: 0;
+      height: 50px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .truck {
+      position: absolute;
+      bottom: 0;
+      left: -120px;
+      animation: driveConvoy 18s linear infinite;
+    }
+
+    .truck-1 { animation-delay: 0s; }
+    .truck-2 { animation-delay: -6s; }
+    .truck-3 { animation-delay: -12s; }
+
+    @keyframes driveConvoy {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(1080px); }
+    }
+
+    .linear-steps {
+      background-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.87rem;
+    }
+
+    .linear-step-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: default;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .linear-step-item strong {
+      color: var(--green-mid) !important;
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+      transition: color 0.25s ease;
+    }
+
+    .step-arrow {
+      color: var(--green-mid) !important;
+      font-size: 1.35rem;
+      font-weight: bold;
+      opacity: 0.85;
+    }
+
+    .impact-panel {
+      background: linear-gradient(135deg, var(--green-soft) 0%, #f3f8f5 50%, var(--green-soft) 100%) !important;
+      border-color: #c7ddd0;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+
+    .impact-panel p {
+      font-size: 0.94rem;
+      color: var(--primary-dark) !important;
+      transition: color 0.25s ease;
+    }
+
+    .impact-panel strong {
+      color: var(--green-dark) !important;
+      transition: color 0.25s ease;
+    }
+
+    .circular-panel {
+      padding: 30px 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 26px;
+      background-color: var(--surface) !important;
+      border: 1.5px solid #c7ddd0;
+    }
+
+    .circular-copy h3 {
+      color: var(--green-dark) !important;
+      font-size: clamp(1.2rem, 3.2vw, 1.35rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .circular-copy p {
+      color: var(--text-muted) !important;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .air-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .air-pill {
+      background-color: var(--green-soft) !important;
+      color: var(--green-dark) !important;
+      border: 1px solid #c7ddd0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: default;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cycle-stage {
+      position: relative;
+      width: 246px;
+      height: 246px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cycle-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cycle-label {
+      position: absolute;
+      background-color: var(--surface) !important;
+      border: 1.5px solid var(--green-mid);
+      color: var(--green-dark) !important;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(54, 105, 72, 0.1);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: default;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      z-index: 2;
+    }
+
+    .lbl-top { top: 4px; }
+    .lbl-left { bottom: 26px; left: -4px; }
+    .lbl-right { bottom: 26px; right: -4px; }
+
+    .cycle-core {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--green-soft) !important;
+      border: 2px solid var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--green-dark) !important;
+      padding: 10px;
+      cursor: default;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      z-index: 2;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background-color: var(--surface) !important;
+      border: 1px solid #d5e3e6;
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: default;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pillar-card h4 {
+      color: var(--primary-dark) !important;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.35;
+      transition: color 0.25s ease;
+    }
+
+    .pillar-visual {
+      background: linear-gradient(180deg, var(--green-soft) 0%, var(--bg-page) 100%) !important;
+      border: 1px solid #d8e7de;
+      border-radius: 14px;
+      height: 114px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted) !important;
+      line-height: 1.5;
+      transition: color 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .linear-step-item:hover {
+        transform: scale(1.04);
+        background-color: var(--primary) !important;
+      }
+      .linear-step-item:hover strong {
+        color: #ffffff !important;
+      }
+      .impact-panel:hover {
+        transform: scale(1.015);
+        background: var(--primary) !important;
+        border-color: var(--primary);
+        box-shadow: var(--shadow-hover);
+      }
+      .impact-panel:hover p,
+      .impact-panel:hover strong {
+        color: #ffffff !important;
+      }
+      .air-pill:hover {
+        transform: scale(1.07);
+        background-color: var(--primary) !important;
+        border-color: var(--primary);
+        color: #ffffff !important;
+      }
+      .cycle-label:hover {
+        transform: scale(1.1);
+        background-color: var(--primary) !important;
+        border-color: var(--primary);
+        color: #ffffff !important;
+      }
+      .cycle-core:hover {
+        transform: scale(1.07);
+        background-color: var(--primary) !important;
+        border-color: var(--primary);
+        color: #ffffff !important;
+      }
+      .pillar-card:hover {
+        transform: scale(1.03);
+        background-color: var(--primary) !important;
+        border-color: var(--primary);
+        box-shadow: var(--shadow-hover);
+      }
+      .pillar-card:hover h4,
+      .pillar-card:hover p {
+        color: #ffffff !important;
+      }
+    }
+
+    /* =========================================
+       5. PIE DE PÁGINA INTERACTIVO
+       ========================================= */
+    .footer-wrapper {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 6px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .garden-stage {
+      position: relative;
+      width: 100%;
+      height: 108px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 14px;
+    }
+
+    .ground-line {
+      position: absolute;
+      bottom: 14px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        #d5e3e6 18%,
+        var(--green-mid) 50%,
+        #d5e3e6 82%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .plant-box {
+      position: relative;
+      width: 104px;
+      height: 84px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      outline: none;
+      transition: transform 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .plant-box:hover {
+        transform: scale(1.07);
+      }
+    }
+
+    .plant-box:active {
+      transform: scale(0.95);
+    }
+
+    .pixel-plant {
+      width: 66px;
+      height: 66px;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .eco-toast {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background-color: var(--primary) !important;
+      color: #ffffff !important;
+      font-size: clamp(0.68rem, 2.2vw, 0.74rem);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 6px 14px rgba(34, 53, 60, 0.14);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 5;
+    }
+
+    .plant-box.show-toast .eco-toast {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .breeze-particles {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      width: 44px;
+      height: 46px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .leaf-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background-color: var(--green-mid);
+      opacity: 0;
+      animation: airRise 6.5s infinite ease-in-out;
+    }
+
+    .leaf-dot:nth-child(1) { left: 8px; bottom: 0; animation-delay: 0s; }
+    .leaf-dot:nth-child(2) { left: 24px; bottom: 4px; background-color: var(--primary-light); animation-delay: 2.1s; }
+    .leaf-dot:nth-child(3) { left: 34px; bottom: 0; animation-delay: 4.2s; }
+
+    @keyframes airRise {
+      0% { opacity: 0; transform: translate(0, 0); }
+      25% { opacity: 0.75; }
+      75% { opacity: 0.35; }
+      100% { opacity: 0; transform: translate(8px, -32px); }
+    }
+
+    .stage-1, .stage-2, .stage-3 { display: none; }
+    .plant-box[data-stage="0"] .stage-0 { display: inline; }
+    .plant-box[data-stage="1"] .stage-1 { display: inline; }
+    .plant-box[data-stage="2"] .stage-2 { display: inline; }
+    .plant-box[data-stage="3"] .stage-3 { display: inline; }
+
+    .footer-credits {
+      margin-top: 6px;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.4vw, 0.88rem);
+      color: var(--text-muted) !important;
+      line-height: 1.5;
+      max-width: 680px;
+    }
+
+    .footer-credits strong {
+      color: var(--primary-dark) !important;
+      font-weight: 700;
+    }
+
+    .footer-credits span.names {
+      color: var(--primary) !important;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       ADAPTACIÓN RESPONSIVE (MÓVIL Y TABLET)
+       ========================================= */
+    @media (max-width: 740px) {
+      .page-container {
+        padding: 26px 12px 22px;
+      }
+
+      .linear-steps {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 14px;
+      }
+
+      .step-arrow {
+        transform: rotate(90deg);
+        line-height: 1;
+        font-size: 1.15rem;
+      }
+
+      .impact-panel {
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
+        gap: 14px;
+      }
+
+      .circular-panel {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .air-pills {
+        justify-content: center;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .badge-module {
+        padding: 5px 12px;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin-bottom: 14px;
+      }
+
+      .authors-label {
+        width: 100%;
+        margin-bottom: 2px;
+      }
+
+      .author-name {
+        padding: 4px 10px;
+        font-size: 0.82rem;
+      }
+
+      .arrow-divider {
+        padding: 18px 8px 22px;
+      }
+
+      .finder-wrapper {
+        border-radius: 20px;
+        padding: 18px 12px 16px;
+        margin-bottom: 34px;
+      }
+
+      .finder-box {
+        padding: 14px 12px;
+        border-radius: 14px;
+      }
+
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pill {
+        padding: 8px 14px;
+        font-size: 0.84rem;
+        flex-shrink: 0;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr;
+        max-height: 440px;
+        overflow-y: auto;
+        padding: 2px 4px 2px 0;
+        gap: 12px;
+      }
+
+      .linear-scene {
+        height: 150px;
+      }
+
+      .lm-nature { left: 1%; transform: scale(0.76); }
+      .lm-factory { transform: translateX(-50%) scale(0.78); }
+      .lm-waste { right: 1%; transform: scale(0.76); }
+
+      @keyframes driveConvoy {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(620px); }
+      }
+
+      .cycle-stage {
+        width: 224px;
+        height: 224px;
+      }
+
+      .cycle-label {
+        font-size: 0.72rem;
+        padding: 5px 10px;
+      }
+
+      .lbl-left { left: 0; }
+      .lbl-right { right: 0; }
+
+      .cycle-core {
+        width: 86px;
+        height: 86px;
+        font-size: 0.76rem;
+      }
+
+      .footer-credits .sep-hide {
+        display: none;
+      }
+
+      .footer-credits strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-container">
+
+    <!-- 1. TÍTULO Y AUTORES -->
+    <header class="hero-content">
+      <div class="badge-module">M1664 · Digitalización SMX · Pasaporte Digital QR</div>
+      <h1>
+        Ciudades Sostenibles:
+        <span>Economía Circular aplicada al urbanismo</span>
+      </h1>
+
+      <div class="authors-pill">
+        <span class="authors-label">Proyecto realizado por:</span>
+        <span class="author-name">Xinyi Zhu</span>
+        <span class="author-name">Sergio Puja</span>
+        <span class="author-name">Kenneth Agudelo</span>
+      </div>
+    </header>
+
+    <!-- 2. FLECHA SEPARADORA -->
+    <div class="arrow-divider">
+      <a href="#buscador" class="scroll-arrow" id="arrowCue" aria-label="Bajar al buscador de residuos">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </a>
+    </div>
+
+    <!-- 3. BUSCADOR CIUDADANO -->
+    <section class="finder-wrapper" id="buscador">
+      <div class="section-header">
+        <span class="section-tag">Herramienta ciudadana</span>
+        <h2>¿Dónde va cada residuo?</h2>
+        <p>Escribe cualquier objeto que vayas a tirar (no importa si faltan tildes o alguna letra) y descubre su destino circular.</p>
+      </div>
+
+      <div class="finder-box">
+        <div class="search-wrapper">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar objeto (ej: pizza, copa, móvil, aceite)..."
+            oninput="filterItems()"
+          />
+          <button class="clear-btn" id="clearBtn" onclick="clearInput()" title="Borrar búsqueda">✕</button>
+        </div>
+
+        <div class="filter-pills">
+          <button class="pill active" onclick="selectFilter('all', this)">Todos</button>
+          <button class="pill" onclick="selectFilter('yellow', this)">Amarillo</button>
+          <button class="pill" onclick="selectFilter('blue', this)">Azul</button>
+          <button class="pill" onclick="selectFilter('green', this)">Verde</button>
+          <button class="pill" onclick="selectFilter('brown', this)">Orgánico</button>
+          <button class="pill" onclick="selectFilter('point', this)">Punto Limpio / Reuso</button>
+          <button class="pill" onclick="selectFilter('grey', this)">Resto</button>
+        </div>
+
+        <div class="results-meta" id="resultsMeta"></div>
+
+        <div class="results-grid" id="resultsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. INFOGRAFÍA -->
+    <section class="infographic-wrapper" aria-label="Infografía Economía Circular">
+      <div class="info-header">
+        <span class="section-tag">Cambio de modelo urbano</span>
+        <h2>¿Qué es la <span>Economía Circular</span>?</h2>
+      </div>
+
+      <div class="panel">
+        <div class="panel-banner">La economía tradicional funciona como una línea recta</div>
+
+        <div class="linear-scene">
+          <svg class="cloud c1" viewBox="0 0 64 24">
+            <path d="M16 20h34a10 10 0 0 0 2-19.8A14 14 0 0 0 25 4a11 11 0 0 0-9 16z"/>
+          </svg>
+          <svg class="cloud c2" viewBox="0 0 64 24">
+            <path d="M16 20h34a10 10 0 0 0 2-19.8A14 14 0 0 0 25 4a11 11 0 0 0-9 16z"/>
+          </svg>
+          <svg class="cloud c3" viewBox="0 0 64 24">
+            <path d="M16 20h34a10 10 0 0 0 2-19.8A14 14 0 0 0 25 4a11 11 0 0 0-9 16z"/>
+          </svg>
+
+          <svg class="landmark lm-nature" width="128" height="92" viewBox="0 0 128 92">
+            <path d="M0 92 Q50 28 118 92 Z" fill="#dfece3"/>
+            <rect x="36" y="46" width="6" height="26" rx="2" fill="#366948"/>
+            <circle cx="39" cy="39" r="17" fill="#7ca98a"/>
+            <circle cx="33" cy="35" r="7" fill="#94bda0" opacity="0.6"/>
+            <rect x="68" y="56" width="5" height="20" rx="2" fill="#366948"/>
+            <circle cx="70" cy="50" r="13" fill="#94bda0"/>
+          </svg>
+
+          <svg class="landmark lm-factory" width="140" height="90" viewBox="0 0 140 90">
+            <rect x="20" y="36" width="40" height="54" rx="4" fill="#6d9ca4"/>
+            <rect x="66" y="20" width="48" height="70" rx="4" fill="#3b5d66"/>
+            <rect x="82" y="10" width="10" height="12" rx="2" fill="#22353c"/>
+            <rect x="28" y="46" width="9" height="9" rx="1.5" fill="#eaf2f4"/>
+            <rect x="43" y="46" width="9" height="9" rx="1.5" fill="#eaf2f4"/>
+            <rect x="28" y="61" width="9" height="9" rx="1.5" fill="#eaf2f4"/>
+            <rect x="43" y="61" width="9" height="9" rx="1.5" fill="#eaf2f4"/>
+            <rect x="76" y="32" width="10" height="10" rx="1.5" fill="#eaf2f4"/>
+            <rect x="94" y="32" width="10" height="10" rx="1.5" fill="#eaf2f4"/>
+            <rect x="76" y="49" width="10" height="10" rx="1.5" fill="#eaf2f4"/>
+            <rect x="94" y="49" width="10" height="10" rx="1.5" fill="#eaf2f4"/>
+          </svg>
+
+          <svg class="landmark lm-waste" width="128" height="78" viewBox="0 0 128 78">
+            <path d="M12 78 Q58 30 112 78 Z" fill="#b4ced4"/>
+            <rect x="44" y="43" width="15" height="12" rx="2.5" fill="#3b5d66" transform="rotate(-14 44 43)"/>
+            <rect x="65" y="47" width="16" height="12" rx="2.5" fill="#22353c" transform="rotate(14 65 47)"/>
+            <circle cx="58" cy="36" r="6.5" fill="#6d9ca4"/>
+          </svg>
+
+          <div class="trucks-track">
+            <svg class="truck truck-1" width="102" height="46" viewBox="0 0 102 46">
+              <circle cx="16" cy="22" r="4.2" fill="#7ca98a"/>
+              <circle cx="25" cy="22" r="4.2" fill="#366948"/>
+              <circle cx="34" cy="22" r="4.2" fill="#7ca98a"/>
+              <circle cx="43" cy="22" r="4.2" fill="#366948"/>
+              <circle cx="21" cy="14.5" r="4.2" fill="#4f8562"/>
+              <circle cx="30" cy="14.5" r="4.2" fill="#7ca98a"/>
+              <circle cx="39" cy="14.5" r="4.2" fill="#366948"/>
+              <rect x="6" y="26" width="50" height="7.5" rx="2.5" fill="#6d9ca4"/>
+              <path d="M59 14 h19 l10 11 v8.5 h-29 z" fill="#22353c"/>
+              <rect x="72" y="16.5" width="10" height="7.5" rx="1.5" fill="#cfe0e4"/>
+              <rect x="86" y="27" width="2.5" height="3.5" rx="1" fill="#dfece3"/>
+              <circle cx="17" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="17" cy="37.5" r="2.3" fill="#cfe0e4"/>
+              <circle cx="46" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="46" cy="37.5" r="2.3" fill="#cfe0e4"/>
+              <circle cx="78" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="78" cy="37.5" r="2.3" fill="#cfe0e4"/>
+            </svg>
+
+            <svg class="truck truck-2" width="106" height="46" viewBox="0 0 106 46">
+              <rect x="8" y="11" width="16" height="15" rx="2.5" fill="#6d9ca4"/>
+              <rect x="26" y="7" width="17" height="19" rx="2.5" fill="#3b5d66"/>
+              <rect x="45" y="12" width="15" height="14" rx="2.5" fill="#7ca98a"/>
+              <rect x="5" y="26" width="57" height="7.5" rx="2.5" fill="#22353c"/>
+              <path d="M65 14 h19 l10 11 v8.5 h-29 z" fill="#3b5d66"/>
+              <rect x="78" y="16.5" width="10" height="7.5" rx="1.5" fill="#eaf2f4"/>
+              <rect x="92" y="27" width="2.5" height="3.5" rx="1" fill="#dfece3"/>
+              <circle cx="18" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="18" cy="37.5" r="2.3" fill="#cfe0e4"/>
+              <circle cx="50" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="50" cy="37.5" r="2.3" fill="#cfe0e4"/>
+              <circle cx="84" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="84" cy="37.5" r="2.3" fill="#cfe0e4"/>
+            </svg>
+
+            <svg class="truck truck-3" width="102" height="46" viewBox="0 0 102 46">
+              <polygon points="10,16 19,7.5 27,15" fill="#22353c"/>
+              <polygon points="25,16 35,6.5 45,16" fill="#6d9ca4"/>
+              <polygon points="40,16 49,8.5 55,16" fill="#366948"/>
+              <polygon points="6,15 57,15 53,33 10,33" fill="#3b5d66"/>
+              <path d="M60 14 h19 l10 11 v8.5 h-29 z" fill="#22353c"/>
+              <rect x="73" y="16.5" width="10" height="7.5" rx="1.5" fill="#cfe0e4"/>
+              <rect x="87" y="27" width="2.5" height="3.5" rx="1" fill="#dfece3"/>
+              <circle cx="18" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="18" cy="37.5" r="2.3" fill="#cfe0e4"/>
+              <circle cx="46" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="46" cy="37.5" r="2.3" fill="#cfe0e4"/>
+              <circle cx="79" cy="37.5" r="5.8" fill="#1d2d33"/>
+              <circle cx="79" cy="37.5" r="2.3" fill="#cfe0e4"/>
+            </svg>
+          </div>
+
+          <div class="road"><div class="road-dashes"></div></div>
+        </div>
+
+        <div class="linear-steps">
+          <div class="linear-step-item"><strong>1. Extraer</strong>Se obtienen recursos de la naturaleza</div>
+          <div class="step-arrow">→</div>
+          <div class="linear-step-item"><strong>2. Producir</strong>Se fabrican bienes de vida corta</div>
+          <div class="step-arrow">→</div>
+          <div class="linear-step-item"><strong>3. Desechar</strong>Terminan acumulados como residuo</div>
+        </div>
+      </div>
+
+      <div class="panel impact-panel">
+        <p>Este ritmo supone una <strong>sobrecarga directa</strong> sobre los recursos y espacios urbanos.</p>
+
+        <svg width="116" height="76" viewBox="0 0 116 76">
+          <path d="M6 76 Q58 14 110 76 Z" fill="#c5dccb"/>
+          <rect x="55" y="34" width="6" height="28" rx="2" fill="#366948"/>
+          <circle cx="58" cy="28" r="16" fill="#4f8562"/>
+          <circle cx="35" cy="49" r="9.5" fill="#7ca98a"/>
+          <circle cx="81" cy="51" r="8.5" fill="#7ca98a"/>
+        </svg>
+
+        <p>Aumenta las <strong>emisiones de CO₂</strong>, la contaminación y la pérdida de biodiversidad.</p>
+      </div>
+
+      <div class="panel circular-panel">
+        <div class="circular-copy">
+          <h3>La alternativa: cerrar el círculo</h3>
+          <p>
+            Una <strong>ciudad circular</strong> busca minimizar los residuos desde el diseño, manteniendo los materiales y edificios en uso el máximo tiempo posible.
+          </p>
+          <div class="air-pills">
+            <span class="air-pill">Menos residuos</span>
+            <span class="air-pill">Aire más limpio</span>
+            <span class="air-pill">Reutilización urbana</span>
+          </div>
+        </div>
+
+        <div class="cycle-stage">
+          <svg class="cycle-svg" viewBox="0 0 246 246">
+            <circle cx="123" cy="123" r="90" fill="none" stroke="#dfece3" stroke-width="11" stroke-dasharray="140 48" stroke-linecap="round"/>
+            <circle cx="123" cy="123" r="90" fill="none" stroke="#7ca98a" stroke-width="2.5" stroke-dasharray="10 12"/>
+          </svg>
+
+          <span class="cycle-label lbl-top">Productos</span>
+          <span class="cycle-label lbl-left">Materiales</span>
+          <span class="cycle-label lbl-right">Residuos</span>
+
+          <div class="cycle-core">Ciclo<br>continuo</div>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <h4>Rediseño inteligente de productos y envases</h4>
+          <div class="pillar-visual">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="24" fill="none" stroke="#7ca98a" stroke-width="3.5" stroke-dasharray="14 9" stroke-linecap="round"/>
+              <circle cx="36" cy="36" r="14" fill="none" stroke="#366948" stroke-width="4" stroke-dasharray="30 14" stroke-linecap="round"/>
+              <circle cx="36" cy="36" r="4.5" fill="#366948"/>
+            </svg>
+          </div>
+          <p>Envases reutilizables y edificios diseñados para desmontarse pieza a pieza.</p>
+        </div>
+
+        <div class="pillar-card">
+          <h4>Producir a partir de materiales reciclados</h4>
+          <div class="pillar-visual">
+            <svg width="102" height="68" viewBox="0 0 102 68">
+              <rect x="14" y="20" width="25" height="34" rx="5" fill="#7ca98a"/>
+              <rect x="20" y="13" width="13" height="7" rx="2.5" fill="#366948"/>
+              <line x1="45" y1="36" x2="60" y2="36" stroke="#3b5d66" stroke-width="3.2" stroke-linecap="round"/>
+              <polygon points="59,30.5 67,36 59,41.5" fill="#3b5d66"/>
+              <rect x="72" y="16" width="20" height="38" rx="4" fill="#22353c"/>
+              <rect x="76" y="24" width="12" height="4.5" rx="1.5" fill="#dfece3"/>
+              <rect x="76" y="33" width="12" height="4.5" rx="1.5" fill="#7ca98a"/>
+            </svg>
+          </div>
+          <p>Hormigón triturado, vigas recuperadas y textiles reciclados en nuevos proyectos.</p>
+        </div>
+
+        <div class="pillar-card">
+          <h4>Mejorar la gestión urbana de residuos</h4>
+          <div class="pillar-visual">
+            <svg width="100" height="58" viewBox="0 0 100 58">
+              <rect x="6" y="24" width="11" height="20" rx="2.5" fill="#7ca98a"/>
+              <rect x="10" y="21" width="3" height="3" fill="#366948"/>
+              <rect x="20" y="24" width="11" height="20" rx="2.5" fill="#3b5d66"/>
+              <rect x="24" y="21" width="3" height="3" fill="#22353c"/>
+              <rect x="38" y="16" width="34" height="24" rx="4" fill="#7ca98a"/>
+              <path d="M74 20 h13 l7 9 v11 h-20 z" fill="#22353c"/>
+              <rect x="81" y="22.5" width="7" height="6" rx="1" fill="#cfe0e4"/>
+              <circle cx="49" cy="43" r="5.5" fill="#1d2d33"/>
+              <circle cx="49" cy="43" r="2" fill="#cfe0e4"/>
+              <circle cx="83" cy="43" r="5.5" fill="#1d2d33"/>
+              <circle cx="83" cy="43" r="2" fill="#cfe0e4"/>
+            </svg>
+          </div>
+          <p>Recogida selectiva, compostaje local y puntos limpios conectados por QR.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PIE DE PÁGINA INTERACTIVO -->
+    <footer class="footer-wrapper">
+      <div class="garden-stage">
+        <div class="ground-line"></div>
+
+        <div
+          id="plantBox"
+          class="plant-box"
+          data-stage="0"
+          role="button"
+          tabindex="0"
+          title="Haz clic para hacer crecer el árbol urbano"
+          aria-label="Hacer crecer el árbol urbano"
+        >
+          <span id="ecoToast" class="eco-toast" aria-live="polite">¡Brote plantado!</span>
+
+          <div class="breeze-particles" aria-hidden="true">
+            <span class="leaf-dot"></span>
+            <span class="leaf-dot"></span>
+            <span class="leaf-dot"></span>
+          </div>
+
+          <svg class="pixel-plant" viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="13" width="7" height="1" fill="#3b5d66" />
+            <rect x="6" y="14" width="5" height="2" fill="#22353c" />
+            <rect x="6" y="16" width="5" height="1" fill="#18262b" />
+
+            <g class="stage-0">
+              <rect x="8" y="11" width="1" height="2" fill="#366948" />
+              <rect x="7" y="10" width="1" height="1" fill="#7ca98a" />
+              <rect x="9" y="10" width="1" height="1" fill="#7ca98a" />
+            </g>
+
+            <g class="stage-1">
+              <rect x="8" y="8" width="1" height="5" fill="#366948" />
+              <rect x="6" y="9" width="2" height="1" fill="#7ca98a" />
+              <rect x="5" y="8" width="2" height="1" fill="#7ca98a" />
+              <rect x="9" y="8" width="2" height="1" fill="#7ca98a" />
+              <rect x="10" y="7" width="2" height="1" fill="#7ca98a" />
+              <rect x="7" y="6" width="3" height="2" fill="#366948" />
+            </g>
+
+            <g class="stage-2">
+              <rect x="8" y="9" width="1" height="4" fill="#22353c" />
+              <rect x="5" y="6" width="7" height="3" fill="#366948" />
+              <rect x="6" y="4" width="5" height="2" fill="#7ca98a" />
+              <rect x="4" y="7" width="1" height="2" fill="#7ca98a" />
+              <rect x="12" y="7" width="1" height="2" fill="#7ca98a" />
+            </g>
+
+            <g class="stage-3">
+              <rect x="8" y="8" width="1" height="5" fill="#22353c" />
+              <rect x="7" y="12" width="3" height="1" fill="#22353c" />
+              <rect x="4" y="5" width="9" height="4" fill="#366948" />
+              <rect x="5" y="3" width="7" height="2" fill="#7ca98a" />
+              <rect x="7" y="2" width="3" height="1" fill="#7ca98a" />
+              <rect x="3" y="6" width="1" height="2" fill="#7ca98a" />
+              <rect x="13" y="6" width="1" height="2" fill="#7ca98a" />
+              <rect x="5" y="6" width="1" height="1" fill="#dfece3" />
+              <rect x="11" y="5" width="1" height="1" fill="#dfece3" />
+              <rect x="8" y="4" width="1" height="1" fill="#dfece3" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="footer-credits">
+        <strong>Ciudades Sostenibles · Economía Circular</strong><span class="sep-hide"> — </span>
+        <span class="names">Xinyi Zhu, Sergio Puja y Kenneth Agudelo</span> ·
+        M1664 Digitalización SMX
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* Flecha: detener animación al hacer scroll */
+    const arrow = document.getElementById('arrowCue');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 15) arrow.classList.add('paused');
+    }, { passive: true });
+
+    /* Base de datos completa de 50 residuos */
+    const wasteDB = [
+      { title: 'Vasos rotos, copas de cristal y cerámica', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris / Punto Limpio', keys: 'vaso copa cristal plato taza ceramica porcelana barro loza', desc: 'El cristal y la cerámica tienen distinta temperatura de fusión que el vidrio y estropean el reciclaje del contenedor verde.', tip: 'Tip circular: Si son piezas grandes o mucha cantidad, llévalas al Punto Limpio para triturarlas como árido.' },
+      { title: 'Espejos rotos y cristales de ventanas', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio', keys: 'espejo cristal ventana mampara luna coche', desc: 'Llevan láminas metálicas o tratamientos químicos que impiden fundirlos con los envases de vidrio.', tip: 'Tip circular: Envuelve los bordes cortantes en cartón antes de llevarlos al Punto Limpio.' },
+      { title: 'Caja de pizza manchada de grasa', cat: 'brown', binClass: 'bin-brown', binText: 'Contenedor Marrón (Orgánico)', keys: 'pizza carton caja aceite comida grasa', desc: 'El cartón con aceite y restos de comida contamina la fibra de papel y debe ir al orgánico para hacer compost.', tip: 'Tip circular: Si la tapa superior está limpia, córtala y échala al contenedor azul.' },
+      { title: 'Tickets de compra y papel térmico', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris (Resto)', keys: 'ticket recibo factura papel termico cajero bus metro entrada', desc: 'Llevan tintas térmicas y químicos que contaminan el papel reciclado del contenedor azul.', tip: 'Tip circular: Pide el ticket digital por correo o móvil siempre que sea posible.' },
+      { title: 'Cajas de cartón, periódicos, libros y folios', cat: 'blue', binClass: 'bin-blue', binText: 'Contenedor Azul (Papel y Cartón)', keys: 'carton papel caja periodico revista libreta folio libro sobre cuaderno', desc: 'Siempre limpios y plegados para aprovechar el espacio del contenedor.', tip: 'Tip circular: Quita espirales metálicas o plásticos; los libros en buen estado dónalos.' },
+      { title: 'Sobres con ventanilla de plástico', cat: 'blue', binClass: 'bin-blue', binText: 'Contenedor Azul (Papel y Cartón)', keys: 'sobre carta ventanilla correo postal', desc: 'Aunque tengan una pequeña ventana transparente, pueden ir al contenedor azul.', tip: 'Tip circular: Si puedes despegar fácilmente la lámina plástica, échala al amarillo y el papel al azul.' },
+      { title: 'Papel de regalo plastificado o metalizado', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris / Azul (según material)', keys: 'papel regalo envoltorio celo lazo navidad cumpleanos', desc: 'Si es papel normal va al azul, pero si lleva purpurina, capa metálica o plástico va al gris.', tip: 'Tip circular: Guarda los papeles y bolsas de regalo en buen estado para volver a usarlos.' },
+      { title: 'Botellas de plástico, latas y briks', cat: 'yellow', binClass: 'bin-yellow', binText: 'Contenedor Amarillo (Envases)', keys: 'botella plastico lata refresco conserva brik leche zumo tetra', desc: 'Todos los envases ligeros de plástico, metal y cartón plastificado (briks).', tip: 'Tip circular: Aplasta las botellas y briks para reducir volumen; usa cantimplora reutilizable.' },
+      { title: 'Latas de conserva y aceite de atún', cat: 'yellow', binClass: 'bin-yellow', binText: 'Contenedor Amarillo (Envases)', keys: 'lata atun sardina conserva metal hierro aluminio', desc: 'Escurre bien el líquido antes de depositarlas en el contenedor amarillo.', tip: 'Tip circular: El acero y aluminio de las latas se funden para fabricar nuevas piezas infinitas veces.' },
+      { title: 'Papel de aluminio y film transparente', cat: 'yellow', binClass: 'bin-yellow', binText: 'Contenedor Amarillo (Envases)', keys: 'papel aluminio plata albal film transparente envoltorio bocadillo', desc: 'Si están limpios de restos grandes de comida, ambos van al contenedor amarillo.', tip: 'Tip circular: Haz una bola grande con el papel de aluminio para que las máquinas lo detecten bien.' },
+      { title: 'Bolsas de plástico, yogures y corcho blanco', cat: 'yellow', binClass: 'bin-yellow', binText: 'Contenedor Amarillo (Envases)', keys: 'bolsa bandeja porexpan corcho blanco yogur tarrina mantequilla', desc: 'Incluye bandejas de poliespán de supermercado, tarrinas y bolsas de plástico.', tip: 'Tip circular: Reutiliza las bolsas varias veces o pásate a bolsas de tela.' },
+      { title: 'Blísteres de plástico duro (pilas, auriculares, cepillos)', cat: 'yellow', binClass: 'bin-yellow', binText: 'Contenedor Amarillo (Envases)', keys: 'blister embalaje plastico duro paquete', desc: 'Los envoltorios plásticos de productos (separados del cartón trasero) van al amarillo.', tip: 'Tip circular: Separa siempre el cartón (contenedor azul) de la burbuja de plástico (amarillo).' },
+      { title: 'Botes de gel, champú, crema y detergente', cat: 'yellow', binClass: 'bin-yellow', binText: 'Contenedor Amarillo (Envases)', keys: 'bote gel champu crema detergente suavizante lejia vacio', desc: 'Todos los envases de plástico del baño y limpieza doméstica van al amarillo.', tip: 'Tip circular: Compra formatos familiares de recarga o jabones sólidos sin envase.' },
+      { title: 'Desodorante en spray o aerosol vacío', cat: 'yellow', binClass: 'bin-yellow', binText: 'Contenedor Amarillo (Envases)', keys: 'desodorante spray aerosol laca espuma vacio', desc: 'Si el bote metálico está completamente vacío, es un envase reciclable en el amarillo.', tip: 'Tip circular: Si aún contiene gas o producto químico, llévalo al Punto Limpio.' },
+      { title: 'Tapas metálicas, chapas y corchos', cat: 'yellow', binClass: 'bin-yellow', binText: 'Contenedor Amarillo (Envases)', keys: 'tapa chapa tapon metal plastico bote tarro', desc: 'Las tapas de metal o plástico de los frascos de vidrio van siempre al amarillo.', tip: 'Tip circular: Si el tapón es de corcho natural, va al contenedor marrón (orgánico).' },
+      { title: 'Botellas, frascos y tarros de vidrio', cat: 'green', binClass: 'bin-green', binText: 'Contenedor Verde (Vidrio)', keys: 'vidrio botella vino cerveza tarro mermelada frasco colonia perfume', desc: 'El vidrio de envases se recicla al 100% infinitas veces sin perder propiedades.', tip: 'Tip circular: Reutiliza los tarros de cristal en casa para guardar legumbres o especias.' },
+      { title: 'Restos de fruta, verdura, carne y cáscaras', cat: 'brown', binClass: 'bin-brown', binText: 'Contenedor Marrón (Orgánico)', keys: 'comida fruta verdura cascara huevo hueso espina pan sobras organico marisco nuez pipa', desc: 'Incluye cáscaras de huevo, frutos secos, huesos, espinas y restos de comida cocinada.', tip: 'Tip circular: Usa bolsas compostables; estos restos generan abono para parques urbanos.' },
+      { title: 'Posos de café, infusiones y servilletas usadas', cat: 'brown', binClass: 'bin-brown', binText: 'Contenedor Marrón (Orgánico)', keys: 'cafe posos te infusion corcho natural servilleta papel cocina palillo', desc: 'Incluye servilletas y papel de cocina manchados de comida o aceite y palillos de madera.', tip: 'Tip circular: Las bolsitas de infusión de papel van al orgánico; si son de nailon plástico, van al gris.' },
+      { title: 'Cápsulas de café (aluminio o plástico)', cat: 'point', binClass: 'bin-point', binText: 'Punto de Recogida / Punto Limpio', keys: 'capsula cafe nespresso dolce gusto tassimo aluminio', desc: 'Al contener posos húmedos en su interior, no deben ir al contenedor amarillo.', tip: 'Tip circular: Entrégalas en puntos de recogida o usa cápsulas rellenables de acero.' },
+      { title: 'Teléfono móvil, tablet, ordenador o cargador', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Contenedor RAEE', keys: 'movil telefono celular tablet cargador cable auricular ordenador portatil raton teclado consola', desc: 'Contienen metales valiosos (oro, litio, cobre) y sustancias contaminantes.', tip: 'Tip circular: Dónalo o véndelo en tiendas de reacondicionamiento: hasta el 75% es reutilizable.' },
+      { title: 'Pilas, baterías y powerbanks', cat: 'point', binClass: 'bin-point', binText: 'Contenedor de Pilas / Punto Limpio', keys: 'pila bateria litio mando boton powerbank', desc: 'Son altamente contaminantes y pueden provocar incendios si se aplastan en camiones.', tip: 'Tip circular: Pásate a pilas recargables y deposita las gastadas en marquesinas o tiendas.' },
+      { title: 'Aceite de cocina usado', cat: 'point', binClass: 'bin-point', binText: 'Contenedor Naranja / Punto Limpio', keys: 'aceite freir cocina girasol oliva', desc: 'Nunca lo tires por el fregadero: atasca tuberías y contamina ríos.', tip: 'Tip circular: Guárdalo frío en una botella cerrada; se recicla para biodiésel y jabones.' },
+      { title: 'Aceite de motor, anticongelante y baterías de coche', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Taller Autorizado', keys: 'aceite motor coche moto anticongelante filtro mecanica', desc: 'Residuos peligrosos derivados del petróleo que requieren gestión industrial.', tip: 'Tip circular: Los talleres mecánicos están obligados a gestionar los residuos de cada revisión.' },
+      { title: 'Bombillas LED, bajo consumo y fluorescentes', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Tienda de Iluminación', keys: 'bombilla led fluorescente tubo luz lampara halogeno', desc: 'Contienen componentes electrónicos o mercurio y nunca van al vidrio.', tip: 'Tip circular: Solo las bombillas antiguas de filamento van al contenedor gris.' },
+      { title: 'Sartén, olla, cazuela o cubiertos metálicos', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio', keys: 'sarten olla cazuela cazo teflon metal cuchillo tenedor cuchara', desc: 'No son envases, por lo que no deben depositarse en el contenedor amarillo.', tip: 'Tip circular: En el Punto Limpio se funden sus metales para fabricar nuevas piezas.' },
+      { title: 'Electrodomésticos pequeños (tostadora, secador, plancha)', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Taller de Reparación', keys: 'tostadora secador plancha batidora microondas taladro herramienta aparato cafetera aspiradora', desc: 'Residuos de aparatos eléctricos y electrónicos (RAEE).', tip: 'Tip circular: Acude antes a un Repair Café: muchas averías se arreglan cambiando un cable.' },
+      { title: 'Nevera, lavadora, televisor o aire acondicionado', cat: 'point', binClass: 'bin-point', binText: 'Recogida Municipal / Tienda', keys: 'nevera frigorifico lavadora televisor tele pantalla monitor aire acondicionado horno', desc: 'Contienen gases refrigerantes o placas electrónicas que deben descontaminarse.', tip: 'Tip circular: Al comprar uno nuevo, la tienda está obligada a retirar el antiguo gratis.' },
+      { title: 'Ropa, calzado, sábanas y textiles usados', cat: 'point', binClass: 'bin-point', binText: 'Contenedor de Ropa / Segunda Mano', keys: 'ropa camiseta pantalon zapato zapatilla abrigo tela sabana toalla cortina mochila edredon', desc: 'La industria textil contamina mucho; nunca tires ropa a la basura normal.', tip: 'Tip circular: Si está bien, dónala o véndela; si está rota, se tritura para aislantes térmicos.' },
+      { title: 'Muebles, colchones, puertas y listones de madera', cat: 'point', binClass: 'bin-point', binText: 'Recogida Voluminosos / Punto Limpio', keys: 'mueble silla mesa armario colchon sofa madera estanteria puerta persiana', desc: 'Deben sacarse a la calle solo el día asignado por el ayuntamiento o ir al Punto Limpio.', tip: 'Tip circular: Dónalos a bancos de muebles locales para darles una segunda vida.' },
+      { title: 'Bicicletas, patinetes y piezas metálicas grandes', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Taller Vecinal', keys: 'bicicleta bici patinete cuadro cadena hierro chatarra', desc: 'Sus cuadros de aluminio o acero son altamente reciclables.', tip: 'Tip circular: Dónala a talleres comunitarios de autoreparación de bicicletas del barrio.' },
+      { title: 'Medicamentos caducados, jarabes y blísteres', cat: 'point', binClass: 'bin-point', binText: 'Punto SIGRE (Farmacias)', keys: 'medicamento pastilla jarabe farmacia caducado blister caja pomada', desc: 'Contienen principios activos químicos que contaminan las aguas.', tip: 'Tip circular: Llévalos con su caja y prospecto al punto blanco de cualquier farmacia.' },
+      { title: 'Jeringuillas, agujas y material sanitario cortante', cat: 'point', binClass: 'bin-point', binText: 'Centro de Salud / Punto Limpio', keys: 'jeringuilla aguja insulina bisturi sanitario', desc: 'Riesgo biológico y de pinchazo para los operarios de recogida.', tip: 'Tip circular: Guárdalas en un recipiente rígido cerrado y entrégalas en tu centro de salud.' },
+      { title: 'Juguetes de plástico o electrónicos', cat: 'point', binClass: 'bin-point', binText: 'Donación / Punto Limpio / Resto', keys: 'juguete muñeco coche bici patinete juego puzzle lego', desc: 'Los juguetes no son envases (no van al amarillo); si llevan pilas son residuo electrónico.', tip: 'Tip circular: Si están completos, dónalos a ludotecas, colegios o bibliotecas de objetos.' },
+      { title: 'Perchas de plástico, madera o metal', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris / Reutilización', keys: 'percha colgador armario ropa', desc: 'Las perchas de plástico no son envases, por lo que no van al amarillo.', tip: 'Tip circular: Devuélvelas en tiendas de ropa o tintorerías que las reutilizan.' },
+      { title: 'Gafas graduadas y gafas de sol', cat: 'point', binClass: 'bin-point', binText: 'Ópticas (Recogida Solidaria) / Punto Limpio', keys: 'gafas sol graduadas montura lente', desc: 'Combinan metal, polímeros y lentes tratadas.', tip: 'Tip circular: Muchas ópticas recogen gafas usadas para repararlas y donarlas.' },
+      { title: 'CDs, DVDs, cintas VHS y disquetes', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio', keys: 'cd dvd disco cinta vhs casete disquete', desc: 'Fabricados con policarbonato y láminas de aluminio que requieren reciclaje específico.', tip: 'Tip circular: Las cajas de plástico de los CDs tampoco son envases (van al gris o Punto Limpio).' },
+      { title: 'Pañales, compresas, mascarillas y toallitas', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris (Resto)', keys: 'pañal compresa tampon toallita bastoncillo higiene algodon mascarilla tirita', desc: 'Residuos higiénicos no reciclables. Nunca tires toallitas ni bastoncillos al WC.', tip: 'Tip circular: Valora alternativas reutilizables como bastoncillos de bambú o copas menstruales.' },
+      { title: 'Chicles, colillas, pelo y polvo de barrer', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris (Resto)', keys: 'chicle colilla cigarro tabaco polvo barrer pelo cabello uña ceniza', desc: 'Los chicles son polímeros plásticos y las colillas llevan filtros de acetato.', tip: 'Tip circular: Usa ceniceros portátiles: una colilla tarda más de 10 años en degradarse.' },
+      { title: 'Arena de gato y excrementos de mascotas', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris (Resto)', keys: 'arena gato mascota perro excremento caca', desc: 'No deben ir al marrón porque pueden contener parásitos.', tip: 'Tip circular: Existen arenas vegetales biodegradables que reducen su impacto.' },
+      { title: 'Pinturas, disolventes, barnices y químicos', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio (Residuo Especial)', keys: 'pintura barniz disolvente quimico aguarras pegamento silicona', desc: 'Son residuos tóxicos e inflamables que requieren tratamiento seguro.', tip: 'Tip circular: Calcula bien la cantidad antes de comprar o comparte botes sobrantes con vecinos.' },
+      { title: 'Escombros, azulejos, ladrillos y yeso de obra', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Saco Autorizado', keys: 'escombro azulejo ladrillo cemento yeso obra reforma baldosa', desc: 'Nunca los eches en los contenedores urbanos porque dañan los camiones.', tip: 'Tip circular: En obras circulares se trituran como áridos o se reutilizan ladrillos enteros.' },
+      { title: 'Cepillo de dientes, maquinilla y bolígrafos', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris (Resto)', keys: 'cepillo dientes maquinilla afeitar boli boligrafo rotulador lapiz peine', desc: 'Aunque sean de plástico, no son envases y mezclan distintos materiales.', tip: 'Tip circular: Cambia a cepillos de dientes de bambú o maquinillas metálicas recambiables.' },
+      { title: 'Estropajos, bayetas y fregonas viejas', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris (Resto)', keys: 'estropajo bayeta fregona mopa limpieza guante goma', desc: 'Están compuestos por fibras sintéticas mezcladas con restos de limpieza.', tip: 'Tip circular: Prueba estropajos vegetales de luffa, que son 100% compostables.' },
+      { title: 'Paraguas rotos', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Reparación', keys: 'paraguas sombrilla varilla lluvia', desc: 'Mezclan varillas metálicas, mango de plástico/madera y tela sintética.', tip: 'Tip circular: Si solo se ha doblado una varilla tiene arreglo fácil; si no, al Punto Limpio.' },
+      { title: 'Macetas de plástico o barro rotas', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris / Punto Limpio', keys: 'maceta tiesto jardinera planta', desc: 'Las macetas no son envases comerciales, por lo que no van al amarillo.', tip: 'Tip circular: Si están enteras, regálalas o reutilízalas para semilleros.' },
+      { title: 'Velas consumidas y restos de cera', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris (Resto)', keys: 'vela cera parafina mecha', desc: 'La parafina de las velas convencionales no es compostable ni va al amarillo.', tip: 'Tip circular: Si la vela venía en un vaso de cristal, limpia la cera y reutiliza el vaso.' },
+      { title: 'Cinta adhesiva, celo y pegatinas', cat: 'grey', binClass: 'bin-grey', binText: 'Contenedor Gris (Resto)', keys: 'celo cinta adhesiva pegatina precinto', desc: 'Contienen adhesivos plásticos no reciclables en los circuitos de papel o envases.', tip: 'Tip circular: Retira el precinto de las cajas de cartón antes de plegarlas para el azul.' },
+      { title: 'Restos de poda, flores secas y hojas de jardín', cat: 'brown', binClass: 'bin-brown', binText: 'Contenedor Marrón / Punto Limpio', keys: 'poda rama hoja planta flor cesped jardin tierra', desc: 'Si son cantidades pequeñas van al orgánico; si son ramas grandes, al Punto Limpio.', tip: 'Tip circular: Se trituran para hacer compost y acolchado vegetal en parques.' },
+      { title: 'Radiografías y termómetros antiguos', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Centros Sanitarios', keys: 'radiografia termometro mercurio hospital placa', desc: 'Contienen sales de plata o mercurio altamente contaminantes.', tip: 'Tip circular: En el Punto Limpio se recupera la plata de las radiografías.' },
+      { title: 'Neumáticos y ruedas de bicicleta o coche', cat: 'point', binClass: 'bin-point', binText: 'Punto Limpio / Taller', keys: 'neumatico rueda camara caucho cubierta', desc: 'El caucho vulcanizado se tritura para pavimentos deportivos y parques infantiles.', tip: 'Tip circular: Si la cámara de bicicleta está pinchada, usa un kit de parches antes de cambiarla.' }
+    ];
+
+    let activeCat = 'all';
+
+    function normalizeText(str) {
+      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function fuzzyTokenMatch(token, haystack) {
+      if (haystack.includes(token)) return true;
+      if (token.length < 4) return false;
+      const words = haystack.split(/[^a-z0-9]+/);
+      return words.some(w => {
+        if (Math.abs(w.length - token.length) > 1) return false;
+        let diff = 0;
+        const len = Math.min(w.length, token.length);
+        for (let i = 0; i < len; i++) {
+          if (w[i] !== token[i]) diff++;
+          if (diff > 1) return false;
+        }
+        return diff + Math.abs(w.length - token.length) <= 1;
+      });
+    }
+
+    function selectFilter(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterItems();
+    }
+
+    function clearInput() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      filterItems();
+      input.focus();
+    }
+
+    function filterItems() {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearBtn');
+      const grid = document.getElementById('resultsGrid');
+      const meta = document.getElementById('resultsMeta');
+
+      const rawQuery = input.value;
+      clearBtn.style.display = rawQuery.length > 0 ? 'block' : 'none';
+
+      const tokens = normalizeText(rawQuery).split(/\s+/).filter(Boolean);
+
+      const filtered = wasteDB.filter(item => {
+        if (activeCat !== 'all' && item.cat !== activeCat) return false;
+        if (tokens.length === 0) return true;
+        const searchable = normalizeText(`${item.title} ${item.keys} ${item.binText} ${item.desc}`);
+        return tokens.every(t => fuzzyTokenMatch(t, searchable));
+      });
+
+      meta.textContent = `Mostrando ${filtered.length} de ${wasteDB.length} residuos`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">No hemos encontrado ningún residuo con esa búsqueda. Prueba con una palabra más general (ej: <strong>plástico</strong>, <strong>cristal</strong>, <strong>ropa</strong> o <strong>pilas</strong>).</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="item-card">
+          <div>
+            <span class="bin-badge ${item.binClass}">${item.binText}</span>
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <div class="item-tip">${item.tip}</div>
+        </article>
+      `).join('');
+    }
+
+    filterItems();
+
+    /* Árbol pixel-art interactivo */
+    const plantBox = document.getElementById("plantBox");
+    const ecoToast = document.getElementById("ecoToast");
+
+    const messages = [
+      "Nuevo brote urbano",
+      "¡Regando con agua reciclada!",
+      "+1 árbol en la ciudad circular",
+      "¡Ciclo completado! Toca para replantar"
+    ];
+
+    let stage = 0;
+    let toastTimer = null;
+
+    function growPlant() {
+      stage = (stage + 1) % 4;
+      plantBox.setAttribute("data-stage", stage);
+      ecoToast.textContent = messages[stage];
+
+      plantBox.classList.add("show-toast");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        plantBox.classList.remove("show-toast");
+      }, 1700);
+    }
+
+    plantBox.addEventListener("click", growPlant);
+    plantBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        growPlant();
+      }
+    });
+  </script>
+</body>
+</html>
